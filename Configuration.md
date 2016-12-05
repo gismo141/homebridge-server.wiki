@@ -1,6 +1,5 @@
 Add the following platform to your Homebridge `config.json`, whereas the `<PATH_TO_YOUR_LOG_FILE>` means the path where homebridge stores its log.
 This can either be set up by the script you're calling on boot or, by the call you issue to launch homebridge.
-See [Usage](#usage) for further information.
 
 
 ```JSON

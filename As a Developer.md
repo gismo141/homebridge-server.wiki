@@ -6,8 +6,7 @@ cd ~/Developer/homebridge-server
 npm install
 ```
 
-Adapt your configuration as shown in [Configuration].
-
+Adapt your configuration as shown in [Configuration](https://github.com/gismo141/homebridge-server/wiki/Configuration).
 Adapt the call below and launch Homebridge:
 
 ```Bash
