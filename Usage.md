@@ -23,9 +23,9 @@ sudo usermod -a -G systemd-journal homebridge
 whereas `systemd-journal` is the journalctl-group and `homebridge` is the **user** executing the homebridge-service (you've specified him in the service-file).
 Restart the homebridge-service and you should see the log-file on the webpage.
 
-## Launchd
+## `launchd`
 
-I haven't had the time yet to code that feature.
+*I haven't had the time yet to code that feature.*
 
 ## By script
 
@@ -50,8 +50,8 @@ homebridge > /var/log/homebridge.log 2>&1 &
 
 # Restarting
 
-Do to all the different systems around the world, I gave the user the ability to decide what my plugin should do when you hit the **Reboot** button.
-The reboot is needed to make the changes in the config permanent.
+Due to all the different systems around the world, I gave the user the ability to decide what my plugin should do when you hit the **Reboot** button.
+The reboot makes the changes in the config permanent.
 
 You can specify what my plugin should do in your `config.json`.
 Make sure that the user executing homebridge is allowed to execute this command.
