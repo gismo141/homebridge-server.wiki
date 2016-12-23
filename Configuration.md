@@ -1,15 +1,16 @@
-Add the following platform to your Homebridge `config.json`, whereas the `<PATH_TO_YOUR_LOG_FILE>` means the path where homebridge stores its log.
-This can either be set up by the script you're calling on boot or, by the call you issue to launch homebridge.
-
+Add the following platform to your Homebridge `config.json`.
 
 ```JSON
 {
     "platform": "Server",
-    "port": 8765,
-    "name": "Homebridge Server",
-    "log" : "<PATH_TO_YOUR_LOG_FILE>"
+    "port"    : 8765,
+    "name"    : "Homebridge Server",
+    "log"     : "<PATH_TO_YOUR_LOG_FILE>",
+    "restart" : "<COMMAND_TO_EXECUTE>"
 }
 ```
+
+Depending on the way you're executing homebridge, you can adapt the configuration.
 
 See [Usage](https://github.com/gismo141/homebridge-server/wiki/Usage) on how to use the Log-file.
 
