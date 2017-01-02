@@ -25,7 +25,21 @@ Restart the homebridge-service and you should see the log-file on the webpage.
 
 ## `launchd`
 
-*I haven't had the time yet to code that feature.*
+See [how-to-automatically-start-homebridge-with-launchd](https://github.com/nfarina/homebridge/wiki/Install-Homebridge-on-OSX#how-to-automatically-start-homebridge-with-launchd) for the basic setup.
+
+**Make sure, that you choose a writeable path for your log-file and adapt the path in the *.plist-file accordingly!**
+
+If you've successfully setup `launchd` to launch homebridge, the `config.json` should look like:
+
+```JSON
+{
+    "platform": "Server",
+    "port"    : 8765,
+    "name"    : "Homebridge Server",
+    "log"     : "<THE_PATH_YOUVE_SPECIFIED_IN_THE_PLIST>",
+    "restart" : "launchctl unload ~/Library/LaunchAgents/com.homebridge.plist && launchctl load ~/Library/LaunchAgents/com.homebridge.plist"
+}
+```
 
 ## By script
 
