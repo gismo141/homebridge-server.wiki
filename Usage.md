@@ -39,7 +39,7 @@ launchctl unload ~/Library/LaunchAgents/com.homebridge.server.plist && launchctl
 Make it executable with:
 
 ```BASH
-sudo chmod a+x ~/.homebridge/restart.sh &
+sudo chmod a+x ~/.homebridge/restart.sh
 ```
 
 Then set the restart command to `~/.homebridge/restart.sh &`
