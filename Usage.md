@@ -16,7 +16,7 @@ If you're using `systemd`to launch homebridge, the `config.json` should look lik
 
 Execute the following code to allow the service-user to read the `journalctl`-logs:
 
-```Bash
+```BASH
 sudo usermod -a -G systemd-journal homebridge
 ```
 
@@ -27,8 +27,22 @@ Restart the homebridge-service and you should see the log-file on the webpage.
 
 See [how-to-automatically-start-homebridge-with-launchd](https://github.com/nfarina/homebridge/wiki/Install-Homebridge-on-OSX#how-to-automatically-start-homebridge-with-launchd) for the basic setup.
 
-**Make sure, that you choose a writeable path for your log-file and adapt the path in the *.plist-file accordingly!**
+**Make sure, that you choose a writeable path for your log-file and adapt the path in the `*.plist`-file accordingly!**
 
+Create a script, e.g `~/.homebridge/restart.sh` with the following contents:
+
+```BASH
+#!/bin/sh
+
+launchctl unload ~/Library/LaunchAgents/com.homebridge.server.plist && launchctl load ~/Library/LaunchAgents/com.homebridge.server.plist
+```
+Make it executable with:
+
+```BASH
+sudo chmod a+x ~/.homebridge/restart.sh &
+```
+
+Then set the restart command to `~/.homebridge/restart.sh &`
 If you've successfully setup `launchd` to launch homebridge, the `config.json` should look like:
 
 ```JSON
@@ -37,7 +51,7 @@ If you've successfully setup `launchd` to launch homebridge, the `config.json` s
     "port"    : 8765,
     "name"    : "Homebridge Server",
     "log"     : "<THE_PATH_YOUVE_SPECIFIED_IN_THE_PLIST>",
-    "restart" : "launchctl unload ~/Library/LaunchAgents/com.homebridge.plist && launchctl load ~/Library/LaunchAgents/com.homebridge.plist"
+    "restart" : "~/.homebridge/restart.sh"
 }
 ```
 
@@ -58,7 +72,7 @@ The `config.json` should look like:
 
 and the command to launch homebridge should look like:
 
-```Bash
+```BASH
 homebridge > /var/log/homebridge.log 2>&1 &
 ```
 
@@ -78,7 +92,7 @@ Some examples are:
 
 To enable a normal user (`hans` in this case) to execute these commands, make sure you've added him as follows to the `/etc/sudoers`-file:
 
-```Bash
+```BASH
 hans ALL = NOPASSWD: /bin/reboot,/usr/bin/systemctl
 ```
 
@@ -88,6 +102,6 @@ To install and remove plugins you need to make sure, that the user executing you
 
 To enable a user (`hans` in this case) to execute these commands, make sure you've added him as follows to the `/etc/sudoers`-file:
 
-```Bash
+```BASH
 hans ALL = NOPASSWD: /usr/local/bin/npm
 ```
